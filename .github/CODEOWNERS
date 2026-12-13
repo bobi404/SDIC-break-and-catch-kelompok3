@@ -1,4 +1,6 @@
 # Code owners must approve any pull request that touches these paths
+# .github and security: coordinator + Hamdanay
+# scripts: coordinator + shierenrevalina
 /.github/   @bobi404 @Hamdanay
 /security/  @bobi404 @Hamdanay
 /scripts/   @bobi404 @shierenrevalina
