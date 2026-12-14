@@ -128,4 +128,4 @@ docker rm -f blog-api
 | `npm ci` complains that the lock file is out of sync | Run `npm install` locally and commit `package-lock.json` |
 | `WARN ... not listed in eol-data.txt` | A newer OS or Node.js version: add its date from https://endoflife.date |
 
-## cek tambahan edit readme
+## cek edit readme
