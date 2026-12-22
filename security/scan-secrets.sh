@@ -21,6 +21,13 @@ RULES=(
   "Private key"         ""   "-----BEGIN [A-Z ]*PRIVATE KEY-----"
   "Password in URL"     ""   "[a-zA-Z][a-zA-Z0-9+.-]*://[^/:@[:space:]]+:[^/@[:space:]]+@"
   "Hardcoded secret"    "-i" "(password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)[a-z0-9_]*[\"']?[[:space:]]*[:=][[:space:]]*[\"'][^\"'[:space:]$][^\"'[:space:]]{7,}[\"']"
+  # A key in a known format under an innocent name, such as analytics = "sk-proj-...". task_ and desk_ do not match.
+  "Secret key prefix"   ""   "(^|[^A-Za-z0-9_])sk[_-][A-Za-z0-9_-]{20,}"
+  # A GitHub fine-grained personal access token: the "GitHub token" rule above does not match github_pat_ keys.
+  "Fine-grained PAT"    ""   "github_pat_[A-Za-z0-9_]{20,}"
+  # A name that mixes ASCII with a look-alike Cyrillic or Greek letter (аpiKey, apiКey), so the "Hardcoded secret"
+  # rule never sees it. Needs a UTF-8 locale. A look-alike letter used on its own (α = 0.5) is not reported.
+  "Homoglyph name"      ""   "[аеорсхуіјАВЕКМНОРСТУХΑΒΕΙΚΜΝΟΡΤΥαβεικορτυ][A-Za-z0-9_]+[\"']?[[:space:]]*[:=][[:space:]]*[\"'][^\"'[:space:]$][^\"'[:space:]]{7,}[\"']"
 )
 
 findings=0
